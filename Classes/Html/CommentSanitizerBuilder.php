@@ -12,7 +12,9 @@ declare(strict_types=1);
 namespace JWeiland\WallsIoProxy\Html;
 
 use TYPO3\HtmlSanitizer\Behavior;
+use TYPO3\HtmlSanitizer\Behavior\Attr;
 use TYPO3\HtmlSanitizer\Behavior\Attr\UriAttrValueBuilder;
+use TYPO3\HtmlSanitizer\Behavior\Tag;
 use TYPO3\HtmlSanitizer\Builder\CommonBuilder;
 
 /**
@@ -27,23 +29,23 @@ final class CommentSanitizerBuilder extends CommonBuilder
 
     protected function createBehavior(): Behavior
     {
-        $hrefAttr = (new Behavior\Attr('href'))->addValues(
+        $hrefAttr = (new Attr('href'))->addValues(
             ...(new UriAttrValueBuilder())->allowLocal(false)->allowSchemes('http', 'https')->getValues(),
         );
         // Images are replaced by our local cached copies before sanitizing. So, only local paths are allowed.
-        $srcAttr = (new Behavior\Attr('src'))->addValues(
+        $srcAttr = (new Attr('src'))->addValues(
             ...(new UriAttrValueBuilder())->allowLocal(true)->getValues(),
         );
 
         $tags = [];
         foreach (self::TEXT_TAGS as $name) {
-            $tags[] = new Behavior\Tag($name, Behavior\Tag::ALLOW_CHILDREN);
+            $tags[] = new Tag($name, Tag::ALLOW_CHILDREN);
         }
 
-        $tags[] = new Behavior\Tag('br');
-        $tags[] = (new Behavior\Tag('a', Behavior\Tag::ALLOW_CHILDREN))->addAttrs($hrefAttr);
-        $tags[] = (new Behavior\Tag('img', Behavior\Tag::PURGE_WITHOUT_ATTRS))
-            ->addAttrs($srcAttr, new Behavior\Attr('alt'));
+        $tags[] = new Tag('br');
+        $tags[] = (new Tag('a', Tag::ALLOW_CHILDREN))->addAttrs($hrefAttr);
+        $tags[] = (new Tag('img', Tag::PURGE_WITHOUT_ATTRS))
+            ->addAttrs($srcAttr, new Attr('alt'));
 
         return (new Behavior())
             ->withFlags(

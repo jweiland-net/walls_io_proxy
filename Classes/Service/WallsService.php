@@ -15,9 +15,11 @@ use JWeiland\WallsIoProxy\Client\WallsIoClient;
 use JWeiland\WallsIoProxy\Configuration\PluginConfiguration;
 use JWeiland\WallsIoProxy\Factory\WallsIoRequestFactory;
 use JWeiland\WallsIoProxy\Request\RequestInterface;
+use JWeiland\WallsIoProxy\Request\RequestType;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\LoggerInterface;
 use TYPO3\CMS\Core\Cache\CacheDataCollector;
+use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Registry;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 
@@ -43,6 +45,7 @@ final readonly class WallsService
         private ExternalResourceCache $resourceCache,
         private CommentSanitizer $commentSanitizer,
         private LoggerInterface $logger,
+        private Context $context,
     ) {}
 
     /**
@@ -52,7 +55,7 @@ final readonly class WallsService
     {
         $requestType = $pluginConfiguration->resolveRequestType();
         if (
-            $requestType === null
+            !$requestType instanceof RequestType
             || $pluginConfiguration->getRecordUid() === 0
             || $pluginConfiguration->getInvalidFields() !== []
         ) {
@@ -161,7 +164,7 @@ final readonly class WallsService
             return;
         }
 
-        $cacheLifetime = min($GLOBALS['EXEC_TIME'] + $cacheDataCollector->resolveLifetime(), PHP_INT_MAX);
+        $cacheLifetime = min($this->context->getPropertyFromAspect('date', 'timestamp') + $cacheDataCollector->resolveLifetime(), PHP_INT_MAX);
 
         $this->registry->set(
             'WallsIoProxy',
@@ -269,14 +272,14 @@ final readonly class WallsService
         if ($diffInSeconds <= 60) {
             return (string)LocalizationUtility::translate(
                 'creationTime.seconds',
-                'walls_io_proxy',
+                'WallsIoProxy',
             );
         }
 
         if ($diffInSeconds <= 3600) {
             return (string)LocalizationUtility::translate(
                 'creationTime.minutes',
-                'walls_io_proxy',
+                'WallsIoProxy',
                 [$dateInterval->format('%i')],
             );
         }
@@ -284,14 +287,14 @@ final readonly class WallsService
         if ($diffInSeconds <= 86400) {
             return (string)LocalizationUtility::translate(
                 'creationTime.hours',
-                'walls_io_proxy',
+                'WallsIoProxy',
                 [$dateInterval->format('%h')],
             );
         }
 
         return (string)LocalizationUtility::translate(
             'creationTime.date',
-            'walls_io_proxy',
+            'WallsIoProxy',
             [$creationDate->format('d.m.Y H:i')],
         );
     }

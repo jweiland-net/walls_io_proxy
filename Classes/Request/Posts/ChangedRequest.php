@@ -51,7 +51,7 @@ final class ChangedRequest extends AbstractRequest
     /**
      * @var array<string> $allowedFields
      */
-    protected array $allowedFields = [
+    private array $allowedFields = [
         'id',
         'comment',
         'cta',

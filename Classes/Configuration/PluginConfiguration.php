@@ -119,7 +119,7 @@ final readonly class PluginConfiguration
             $invalidFields[] = 'accessToken';
         }
 
-        if ($this->resolveRequestType() === null) {
+        if (!$this->resolveRequestType() instanceof RequestType) {
             $invalidFields[] = 'requestType';
         }
 

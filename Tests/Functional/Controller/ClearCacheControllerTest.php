@@ -67,6 +67,7 @@ class ClearCacheControllerTest extends FunctionalTestCase
                 new ExternalResourceCache($requestFactory, $this->loggerMock),
                 new CommentSanitizer(new CommentSanitizerBuilder()),
                 $this->loggerMock,
+                $this->get(Context::class),
             ),
             $this->get(ConnectionPool::class),
             $this->get(LanguageServiceFactory::class),

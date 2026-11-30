@@ -12,6 +12,9 @@ declare(strict_types=1);
 namespace JWeiland\WallsIoProxy\Tests\Unit\Configuration;
 
 use JWeiland\WallsIoProxy\Configuration\PluginConfiguration;
+use JWeiland\WallsIoProxy\Request\AbstractRequest;
+use JWeiland\WallsIoProxy\Request\Posts\ChangedRequest;
+use JWeiland\WallsIoProxy\Request\PostsRequest;
 use JWeiland\WallsIoProxy\Request\RequestType;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -90,18 +93,18 @@ class PluginConfigurationTest extends UnitTestCase
             'Unknown identifier' => ['foo', null],
             'Identifier of posts' => ['posts', RequestType::Posts],
             'Identifier of changed posts' => ['changed', RequestType::Changed],
-            'Legacy class name of posts' => ['JWeiland\WallsIoProxy\Request\PostsRequest', RequestType::Posts],
+            'Legacy class name of posts' => [PostsRequest::class, RequestType::Posts],
             'Legacy class name of changed posts' => [
-                'JWeiland\WallsIoProxy\Request\Posts\ChangedRequest',
+                ChangedRequest::class,
                 RequestType::Changed,
             ],
             'Legacy class name with leading backslash' => [
-                '\JWeiland\WallsIoProxy\Request\PostsRequest',
+                PostsRequest::class,
                 RequestType::Posts,
             ],
             'Other existing class name is not allowed' => [\stdClass::class, null],
             'Class name of own abstract request is not allowed' => [
-                'JWeiland\WallsIoProxy\Request\AbstractRequest',
+                AbstractRequest::class,
                 null,
             ],
         ];

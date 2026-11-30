@@ -11,8 +11,11 @@ declare(strict_types=1);
 
 namespace JWeiland\WallsIoProxy\Tests\Unit\Request;
 
+use JWeiland\WallsIoProxy\Request\Posts\ChangedRequest;
+use JWeiland\WallsIoProxy\Request\PostsRequest;
 use JWeiland\WallsIoProxy\Request\RequestType;
 use PHPUnit\Framework\Attributes\Test;
+use TYPO3\CMS\Core\Http\RequestFactory;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 /**
@@ -32,11 +35,11 @@ class RequestTypeTest extends UnitTestCase
     {
         self::assertSame(
             RequestType::Posts,
-            RequestType::tryFromStoredValue('JWeiland\WallsIoProxy\Request\PostsRequest'),
+            RequestType::tryFromStoredValue(PostsRequest::class),
         );
         self::assertSame(
             RequestType::Changed,
-            RequestType::tryFromStoredValue('JWeiland\WallsIoProxy\Request\Posts\ChangedRequest'),
+            RequestType::tryFromStoredValue(ChangedRequest::class),
         );
     }
 
@@ -51,7 +54,7 @@ class RequestTypeTest extends UnitTestCase
     {
         self::assertNull(RequestType::tryFromStoredValue(''));
         self::assertNull(RequestType::tryFromStoredValue('POSTS'));
-        self::assertNull(RequestType::tryFromStoredValue('TYPO3\CMS\Core\Http\RequestFactory'));
+        self::assertNull(RequestType::tryFromStoredValue(RequestFactory::class));
         self::assertNull(RequestType::tryFromStoredValue('../../etc/passwd'));
     }
 }

@@ -119,6 +119,7 @@ class WallsServiceTest extends FunctionalTestCase
             new ExternalResourceCache($this->requestFactoryMock, $this->loggerMock),
             new CommentSanitizer(new CommentSanitizerBuilder()),
             $this->loggerMock,
+            $this->get(Context::class),
         );
     }
 
@@ -547,7 +548,7 @@ class WallsServiceTest extends FunctionalTestCase
 
         self::assertSame($wallPosts, $this->registry->get('WallsIoProxy', 'ContentRecordUid_12345'));
         self::assertSame(
-            $GLOBALS['EXEC_TIME'] + 3600,
+            GeneralUtility::makeInstance(Context::class)->getPropertyFromAspect('date', 'timestamp') + 3600,
             $this->registry->get('WallsIoProxy', 'PageCacheExpireTime_12345'),
         );
     }

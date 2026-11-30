@@ -83,6 +83,7 @@ class AddWallsProcessorTest extends FunctionalTestCase
                 new ExternalResourceCache($this->requestFactoryMock, $logger),
                 new CommentSanitizer(new CommentSanitizerBuilder()),
                 $logger,
+                $this->get(Context::class),
             ),
             $this->get(FlexFormTools::class),
         );

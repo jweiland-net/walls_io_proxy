@@ -11,6 +11,8 @@ declare(strict_types=1);
 
 namespace JWeiland\WallsIoProxy\Request;
 
+use JWeiland\WallsIoProxy\Request\Posts\ChangedRequest;
+
 /**
  * Stable identifiers of the walls.io endpoints a plugin can be configured with.
  * Only these identifiers can be resolved to a request, so no arbitrary class name
@@ -26,8 +28,8 @@ enum RequestType: string
      * again since then still contain these values.
      */
     private const LEGACY_VALUES = [
-        'JWeiland\WallsIoProxy\Request\PostsRequest' => self::Posts,
-        'JWeiland\WallsIoProxy\Request\Posts\ChangedRequest' => self::Changed,
+        PostsRequest::class => self::Posts,
+        ChangedRequest::class => self::Changed,
     ];
 
     public static function tryFromStoredValue(string $storedValue): ?self
